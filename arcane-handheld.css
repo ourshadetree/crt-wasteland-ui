@@ -1,0 +1,852 @@
+/* =========================================
+   arcane-handheld.css
+   Arcane Handheld – single hero device
+   with Gameboy-style buttons
+   ========================================= */
+
+/* --------- Design tokens --------- */
+
+:root {
+  /* Poster background */
+  --ah-bg: #bfb39c;          /* warm grey backdrop */
+
+  /* Shell + screen */
+  --ah-shell: #e1a83a;       /* golden shell */
+  --ah-shell-shadow: #b6752a;
+  --ah-shell-highlight: #ffd57c;
+  --ah-shell-border: #4b221b;
+
+  --ah-screen: #dce7b5;      /* pale LCD */
+  --ah-screen-border: #2f2923;
+  --ah-screen-frame: #5b3a33;
+
+  /* Text */
+  --ah-text: #2f1f13;
+  --ah-text-soft: #5a3c2c;
+  --ah-text-muted: #7d5b3d;
+
+  /* Accent palette (poster stripes / buttons) */
+  --ah-accent-red: #e3624f;
+  --ah-accent-orange: #f29b3a;
+  --ah-accent-yellow: #f4c64b;
+  --ah-accent-teal: #379c95;
+  --ah-accent-blue: #2f66aa;
+
+  --ah-radius-shell: 18px;
+  --ah-radius-screen: 10px;
+  --ah-radius-pill: 999px;
+  --ah-border-width: 3px;
+
+  --ah-shadow-shell-x: 0px;
+  --ah-shadow-shell-y: 4px;
+
+  --ah-dpad-scale: 3.6; /* scales controller sprites */
+  --ah-abxy-scale: 1.7; /* scales controller buttons */
+  --ah-start-select-scale: 2; /* scales start/select sprites */
+}
+
+/* Theme stub */
+.ah-theme-sunrise {
+  /* uses default tokens for now */
+}
+
+/* --------- Reset-ish --------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* --------- Root layout --------- */
+
+.ah-root {
+  min-height: 100vh;
+  background-color: var(--ah-bg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--ah-text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* basic link styling */
+.ah-root a {
+  color: var(--ah-accent-blue);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+.ah-root a:hover {
+  border-bottom-color: var(--ah-accent-blue);
+}
+
+/* --------- Header / nav --------- */
+
+.ah-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+}
+
+.ah-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.ah-logo-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: var(--ah-border-width) solid var(--ah-shell-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  background-color: var(--ah-shell);
+}
+
+.ah-logo-text {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ah-nav {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.ah-nav-link {
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--ah-radius-pill);
+  border: var(--ah-border-width) solid transparent;
+  color: var(--ah-text-soft);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.ah-nav-link:hover {
+  border-color: var(--ah-shell-border);
+  background-color: #ffffff;
+}
+
+/* --------- Main layout / sections --------- */
+
+.ah-main {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.5rem 2rem;
+}
+
+.ah-section {
+  margin-top: 2rem;
+}
+
+.ah-section--hero {
+  margin-top: 1rem;
+}
+
+/* --------- Layout utilities --------- */
+
+.ah-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.ah-row--center {
+  justify-content: center;
+}
+
+.ah-row--hero {
+  align-items: stretch;
+}
+
+/* --------- Device + screen pattern --------- */
+
+.ah-device {
+  position: relative;
+  border-radius: var(--ah-radius-shell);
+  border: var(--ah-border-width) solid var(--ah-shell-border);
+  background-color: var(--ah-shell);
+  box-shadow:
+    inset 8px -8px 0 var(--ah-shell-highlight),
+    inset -8px 8px 0 rgba(0, 0, 0, 0.2);
+  padding: 1.8rem 2.4rem 2.8rem;
+  display: inline-block;
+}
+
+.ah-device--lg {
+  max-width: 640px;
+  flex: 1 1 420px;
+}
+
+/* Screen */
+
+.ah-screen {
+  position: relative;
+  border-radius: var(--ah-radius-screen);
+  border: 2px solid var(--ah-screen-border);
+  background-color: var(--ah-screen);
+  padding: 1.1rem 1.4rem 1.15rem;
+  overflow: hidden;
+  box-shadow:
+    6px -6px 0 rgba(255, 255, 255, 0.35),
+    -6px 6px 0 rgba(0, 0, 0, 0.25),
+    0 0 0 12px var(--ah-screen-frame);
+}
+
+.ah-screen-status {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  color: var(--ah-text-soft);
+}
+
+.ah-status-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--ah-shell-border);
+  background-color: #b6343b;
+  box-shadow: 0 0 0 3px rgba(182, 52, 59, 0.25);
+}
+
+.ah-screen::before,
+.ah-screen::after {
+  content: none;
+}
+
+/* --------- Hardware details --------- */
+
+/* LED */
+.ah-device--shell-led::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--ah-shell-border);
+  background-color: #762021; /* dim red by default */
+}
+
+/* Power states */
+
+.ah-device--off .ah-screen {
+  background-color: #76865a;
+  color: rgba(0, 0, 0, 0.3);
+  border-color: #566241;
+}
+
+.ah-device--off .ah-screen * {
+  opacity: 0;
+}
+
+.ah-device--off.ah-device--shell-led::before {
+  background-color: #762021;
+}
+
+.ah-device--on .ah-screen {
+  background-color: var(--ah-screen);
+}
+
+.ah-device--on .ah-screen {
+  animation: ah-boot 160ms steps(2, end) 1;
+}
+
+.ah-device--on.ah-device--shell-led::before {
+  background-color: #b6343b; /* brighter red when on */
+}
+
+@keyframes ah-boot {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ah-spark {
+  from {
+    transform: scale(1) rotate(20deg);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* --------- Stripe (poster vibe) --------- */
+
+.ah-stripe {
+  display: flex;
+  align-items: stretch;
+  margin-right: 1rem;
+}
+
+.ah-stripe span {
+  width: 8px;
+}
+
+.ah-stripe--poster span:nth-child(1) {
+  background-color: var(--ah-accent-red);
+}
+.ah-stripe--poster span:nth-child(2) {
+  background-color: var(--ah-accent-orange);
+}
+.ah-stripe--poster span:nth-child(3) {
+  background-color: var(--ah-accent-yellow);
+}
+.ah-stripe--poster span:nth-child(4) {
+  background-color: var(--ah-accent-teal);
+}
+.ah-stripe--poster span:nth-child(5) {
+  background-color: var(--ah-accent-blue);
+}
+
+/* --------- Hero content inside screen --------- */
+
+.ah-hero-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.ah-hero-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ah-text-soft);
+}
+
+.ah-hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ah-hero-note {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--ah-text-muted);
+}
+
+/* --------- Buttons (UI buttons on screen) --------- */
+
+.ah-button {
+  border-radius: var(--ah-radius-pill);
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: var(--ah-border-width) solid var(--ah-shell-border);
+  color: var(--ah-text);
+  background-color: #fdfdfd;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ah-shell-border);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.ah-button--primary {
+  background-color: var(--ah-accent-red);
+  color: #ffffff;
+}
+
+.ah-button--ghost {
+  background-color: transparent;
+}
+
+/* interactions */
+.ah-button:hover {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ah-shell-border);
+}
+
+.ah-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ah-shell-border);
+}
+
+/* --------- Status bar & soft buttons --------- */
+
+.ah-screen-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.15rem 0.3rem;
+  border-radius: 6px;
+  border: 2px solid var(--ah-screen-border);
+  background-color: #c3d88b;
+  font-size: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.ah-screen-bar-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ah-screen-bar-meta {
+  font-size: 0.68rem;
+}
+
+.ah-soft-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+}
+
+.ah-soft-buttons span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* --------- LCD label --------- */
+
+.ah-screen-label {
+  margin-top: 0.9rem;
+  font-size: 0.65rem;
+  text-align: center;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ah-text-soft);
+}
+
+/* --------- Physical controls area --------- */
+
+.ah-controls {
+  margin-top: 1.1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Left: D-pad column */
+.ah-controls-left {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+
+/* Center: Start / Select */
+.ah-controls-center {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+/* Right: ABXY buttons */
+.ah-controls-right {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
+/* --------- Generic physical key styling --------- */
+
+.ah-key {
+  cursor: pointer;
+  border: 2px solid var(--ah-shell-border);
+  background-color: #e0d3a3;
+  color: var(--ah-shell-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 var(--ah-shell-border);
+  padding: 0;
+  outline: none;
+}
+
+.ah-key:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ah-shell-border);
+}
+
+/* --------- D-pad sprite --------- */
+
+.ah-dpad {
+  --ah-dpad-x: -2px;
+  --ah-dpad-y: -66px;
+  width: calc(28px * var(--ah-dpad-scale));
+  height: calc(28px * var(--ah-dpad-scale));
+  margin-left: calc(4px * var(--ah-dpad-scale));
+  margin-top: calc(
+      (28px * var(--ah-dpad-scale) - 80px * var(--ah-abxy-scale)) / 2
+    ) +
+    4px;
+  background-image: url("./assets/icons-controller.png");
+  background-repeat: no-repeat;
+  background-size: calc(512px * var(--ah-dpad-scale))
+    calc(256px * var(--ah-dpad-scale));
+  background-position: calc(var(--ah-dpad-x) * var(--ah-dpad-scale))
+    calc(var(--ah-dpad-y) * var(--ah-dpad-scale));
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px rgba(31, 21, 16, 0.7));
+  position: relative;
+  box-shadow: -4px -4px 0 rgba(255, 255, 255, 0.2),
+    4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ah-dpad::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: var(--ah-shell-highlight);
+  top: -10px;
+  right: -10px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ah-dpad[data-dir]::after {
+  opacity: 1;
+  animation: ah-spark 0.28s ease-out;
+}
+
+.ah-dpad[data-dir="right"] {
+  --ah-dpad-x: -162px;
+}
+
+.ah-dpad[data-dir="left"] {
+  --ah-dpad-x: -194px;
+}
+
+.ah-dpad[data-dir="down"] {
+  --ah-dpad-x: -226px;
+}
+
+.ah-dpad[data-dir="up"] {
+  --ah-dpad-x: -258px;
+}
+
+.ah-dpad-hit {
+  position: absolute;
+  width: 42%;
+  height: 42%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.ah-dpad-hit:focus-visible {
+  outline: 2px solid var(--ah-accent-blue);
+  outline-offset: -2px;
+}
+
+.ah-dpad-hit--up {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -10%);
+  height: 50%;
+}
+
+.ah-dpad-hit--down {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 10%);
+  height: 50%;
+}
+
+.ah-dpad-hit--left {
+  left: 0;
+  top: 50%;
+  transform: translate(-10%, -50%);
+  width: 50%;
+}
+
+.ah-dpad-hit--right {
+  right: 0;
+  top: 50%;
+  transform: translate(10%, -50%);
+  width: 50%;
+}
+
+/* --------- Start/Select sprite buttons --------- */
+
+.ah-start-select {
+  --ah-start-select-pos-x: -256px;
+  --ah-start-select-press-offset: 0px;
+  width: calc(32px * var(--ah-start-select-scale));
+  height: calc(32px * var(--ah-start-select-scale));
+  border: none;
+  background-image: url("./assets/icons-controller.png");
+  background-repeat: no-repeat;
+  background-size: calc(512px * var(--ah-start-select-scale))
+    calc(256px * var(--ah-start-select-scale));
+  background-position: calc(var(--ah-start-select-pos-x) * var(--ah-start-select-scale))
+    calc(-192px * var(--ah-start-select-scale));
+  background-color: transparent;
+  padding: 0;
+  cursor: pointer;
+  image-rendering: pixelated;
+  outline: none;
+  transform: translateY(var(--ah-start-select-press-offset));
+  transition: transform 120ms ease;
+  box-shadow: -3px -3px 0 rgba(255, 255, 255, 0.2),
+    3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ah-start-select:focus-visible {
+  outline: 2px solid var(--ah-accent-blue);
+  outline-offset: 2px;
+}
+
+.ah-start-select[data-pressed="true"] {
+  --ah-start-select-pos-x: -288px;
+  --ah-start-select-press-offset: 2px;
+}
+
+/* --------- ABXY sprite buttons --------- */
+
+.ah-abxy {
+  position: relative;
+  width: calc(80px * var(--ah-abxy-scale));
+  height: calc(80px * var(--ah-abxy-scale));
+  box-shadow: -4px -4px 0 rgba(255, 255, 255, 0.18),
+    4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ah-abxy-button {
+  --ah-abxy-translate-x: -50%;
+  --ah-abxy-translate-y: -50%;
+  --ah-abxy-press-offset: 0px;
+  --ah-abxy-pos-default: 0 0;
+  --ah-abxy-pos-active: 0 0;
+  position: absolute;
+  width: calc(32px * var(--ah-abxy-scale));
+  height: calc(32px * var(--ah-abxy-scale));
+  border: none;
+  background-image: url("./assets/icons-controller.png");
+  background-repeat: no-repeat;
+  background-size: calc(512px * var(--ah-abxy-scale))
+    calc(256px * var(--ah-abxy-scale));
+  background-position: var(--ah-abxy-pos-default);
+  background-color: transparent;
+  padding: 0;
+  cursor: pointer;
+  image-rendering: pixelated;
+  outline: none;
+  transform: translate(var(--ah-abxy-translate-x), var(--ah-abxy-translate-y))
+    translateY(var(--ah-abxy-press-offset));
+  transition: transform 120ms ease;
+}
+
+.ah-abxy-button::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ah-shell-highlight);
+  top: -6px;
+  right: -6px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ah-abxy-button:focus-visible {
+  outline: 2px solid var(--ah-accent-blue);
+  outline-offset: 2px;
+}
+
+.ah-abxy-button[data-pressed="true"] {
+  --ah-abxy-press-offset: 2px;
+  background-position: var(--ah-abxy-pos-active);
+}
+
+.ah-abxy-button[data-pressed="true"]::after {
+  opacity: 1;
+  animation: ah-spark 0.28s ease-out;
+}
+
+.ah-abxy-button--y {
+  top: 0;
+  left: 50%;
+  --ah-abxy-translate-x: -50%;
+  --ah-abxy-translate-y: -10%;
+  --ah-abxy-pos-default: calc(-448px * var(--ah-abxy-scale)) 0;
+  --ah-abxy-pos-active: calc(-480px * var(--ah-abxy-scale)) 0;
+}
+
+.ah-abxy-button--a {
+  bottom: 0;
+  left: 50%;
+  --ah-abxy-translate-x: -50%;
+  --ah-abxy-translate-y: 10%;
+  --ah-abxy-pos-default: calc(-64px * var(--ah-abxy-scale)) 0;
+  --ah-abxy-pos-active: calc(-96px * var(--ah-abxy-scale)) 0;
+}
+
+.ah-abxy-button--b {
+  right: 0;
+  top: 50%;
+  --ah-abxy-translate-x: 10%;
+  --ah-abxy-translate-y: -50%;
+  --ah-abxy-pos-default: calc(-192px * var(--ah-abxy-scale)) 0;
+  --ah-abxy-pos-active: calc(-224px * var(--ah-abxy-scale)) 0;
+}
+
+.ah-abxy-button--x {
+  left: 0;
+  top: 50%;
+  --ah-abxy-translate-x: -10%;
+  --ah-abxy-translate-y: -50%;
+  --ah-abxy-pos-default: calc(-320px * var(--ah-abxy-scale)) 0;
+  --ah-abxy-pos-active: calc(-352px * var(--ah-abxy-scale)) 0;
+}
+
+.ah-secondary-screen {
+  margin: 1.5rem auto 0;
+  width: min(90%, 360px);
+  border-radius: var(--ah-radius-screen);
+  border: 2px solid var(--ah-screen-border);
+  background-color: var(--ah-screen);
+  padding: 0.9rem 1rem 1rem;
+  text-align: center;
+  color: var(--ah-text);
+  box-shadow:
+    4px -4px 0 rgba(255, 255, 255, 0.35),
+    -4px 4px 0 rgba(0, 0, 0, 0.25),
+    0 0 0 10px var(--ah-screen-frame);
+  position: relative;
+}
+
+.ah-secondary-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+.ah-hud-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.ah-hud-label {
+  color: var(--ah-text-soft);
+}
+
+.ah-hud-value {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.ah-hud-wave {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid #4b3f36;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.2) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.ah-hud-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ah-hud-cells div {
+  border: 2px solid #4b3f36;
+  border-radius: 6px;
+  padding: 0.35rem 0.25rem;
+}
+
+.ah-hud-cells strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.ah-speaker {
+  margin: 1.2rem auto 0.2rem;
+  width: 120px;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.ah-speaker span {
+  flex: 1;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid var(--ah-shell-border);
+  background-color: var(--ah-shell-highlight);
+}
+
+/* --------- Scanline overlay (opt-in) --------- */
+
+.ah-screen--scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.12) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+}
+
+/* --------- Footer --------- */
+
+.ah-footer {
+  margin-top: auto;
+  padding: 1rem 1.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ah-text-muted);
+}
+
+.ah-footer-text {
+  margin: 0;
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>arcane-handheld – Handheld Hero</title>
+    <link rel="stylesheet" href="arcane-handheld.css" />
+  </head>
+
+  <body class="ah-root ah-theme-sunrise">
+    <!-- Top navigation / brand bar -->
+    <header class="ah-header">
+      <div class="ah-header-brand">
+        <span class="ah-logo-mark">⌁</span>
+        <span class="ah-logo-text">arcane-handheld</span>
+      </div>
+
+      <nav class="ah-nav">
+        <a href="#hero" class="ah-nav-link">Overview</a>
+      </nav>
+    </header>
+
+    <main class="ah-main">
+      <!-- HERO / SINGLE DEVICE -->
+      <section id="hero" class="ah-section ah-section--hero">
+        <div class="ah-row ah-row--center ah-row--hero">
+          <!-- Poster-style stripe -->
+          <div class="ah-stripe ah-stripe--poster">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Gameboy-style device with real buttons -->
+          <div class="ah-device ah-device--lg ah-device--shell-led ah-device--on">
+            <div class="ah-screen ah-screen--scanlines ah-hero">
+              <div class="ah-screen-status">
+                <span class="ah-status-led" aria-hidden="true"></span>
+                <span class="ah-status-text">dot matrix link</span>
+              </div>
+              <div class="ah-screen-bar">
+                <span class="ah-screen-bar-title">Arcane Handheld</span>
+                <span class="ah-screen-bar-meta">BAT 92%</span>
+              </div>
+
+              <h1 class="ah-hero-title">UI for a boy and his robot.</h1>
+              <p class="ah-hero-subtitle">
+                arcane-handheld lets you build interfaces that feel like lost
+                pocket devices from a broken future—half circuitry, half
+                spellbook.
+              </p>
+
+              <div class="ah-hero-actions">
+                <button class="ah-button ah-button--primary">
+                  Get Started
+                </button>
+                <button class="ah-button ah-button--ghost">
+                  View Components
+                </button>
+              </div>
+
+              <p class="ah-hero-note">
+                In our examples, you’ll meet <strong>Lio</strong> and his robot
+                friend <strong>Nova</strong> as they explore the ruins and log
+                their adventures.
+              </p>
+
+              <div class="ah-soft-buttons">
+                <span>A: Launch</span>
+                <span>B: Back</span>
+              </div>
+            </div>
+
+            <p class="ah-screen-label">ARCANE HANDHELD CLUB</p>
+
+            <!-- NEW: physical controls area -->
+            <div class="ah-controls">
+              <!-- D-pad -->
+              <div class="ah-controls-left">
+                <div class="ah-dpad" role="group" aria-label="Directional pad">
+                  <button
+                    type="button"
+                    class="ah-dpad-hit ah-dpad-hit--up"
+                    data-direction="up"
+                    aria-label="Up"
+                  ></button>
+                  <button
+                    type="button"
+                    class="ah-dpad-hit ah-dpad-hit--left"
+                    data-direction="left"
+                    aria-label="Left"
+                  ></button>
+                  <button
+                    type="button"
+                    class="ah-dpad-hit ah-dpad-hit--right"
+                    data-direction="right"
+                    aria-label="Right"
+                  ></button>
+                  <button
+                    type="button"
+                    class="ah-dpad-hit ah-dpad-hit--down"
+                    data-direction="down"
+                    aria-label="Down"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Start / Select -->
+              <div class="ah-controls-center">
+                <button
+                  type="button"
+                  class="ah-start-select"
+                  data-button="select"
+                  aria-label="Select"
+                ></button>
+                <button
+                  type="button"
+                  class="ah-start-select"
+                  data-button="start"
+                  aria-label="Start"
+                ></button>
+              </div>
+
+              <!-- ABXY buttons -->
+              <div class="ah-controls-right">
+                <div class="ah-abxy" role="group" aria-label="Action buttons">
+                  <button
+                    type="button"
+                    class="ah-abxy-button ah-abxy-button--y"
+                    data-button="y"
+                    aria-label="Button Y"
+                  ></button>
+                  <button
+                    type="button"
+                    class="ah-abxy-button ah-abxy-button--b"
+                    data-button="b"
+                    aria-label="Button B"
+                  ></button>
+                  <button
+                    type="button"
+                    class="ah-abxy-button ah-abxy-button--a"
+                    data-button="a"
+                    aria-label="Button A"
+                  ></button>
+                  <button
+                    type="button"
+                    class="ah-abxy-button ah-abxy-button--x"
+                    data-button="x"
+                    aria-label="Button X"
+                  ></button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="ah-secondary-screen ah-screen--scanlines"
+              aria-label="Auxiliary screen"
+            >
+              <div class="ah-secondary-hud">
+                <div class="ah-hud-row">
+                  <span class="ah-hud-label">Score</span>
+                  <span class="ah-hud-value">27520</span>
+                </div>
+                <div class="ah-hud-wave" aria-hidden="true"></div>
+                <div class="ah-hud-cells">
+                  <div>
+                    Combo
+                    <strong>x12</strong>
+                  </div>
+                  <div>
+                    Sync
+                    <strong>92%</strong>
+                  </div>
+                  <div>
+                    Time
+                    <strong>04:22</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ah-speaker" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span
+              ><span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ah-footer">
+      <p class="ah-footer-text">
+        arcane-handheld – prototype handheld shell.
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        const bindPressable = (button, { onPress, onRelease }) => {
+          const press = event => {
+            if (event) {
+              event.preventDefault();
+              button.setPointerCapture?.(event.pointerId);
+            }
+            onPress();
+          };
+
+          const release = event => {
+            if (event) {
+              button.releasePointerCapture?.(event.pointerId);
+            }
+            onRelease();
+          };
+
+          button.addEventListener("pointerdown", press);
+          button.addEventListener("pointerup", release);
+          button.addEventListener("pointercancel", release);
+          button.addEventListener("pointerleave", event => {
+            if (!event.buttons) {
+              onRelease();
+            }
+          });
+          button.addEventListener("blur", onRelease);
+
+          button.addEventListener("keydown", event => {
+            if (event.key === " " || event.key === "Enter") {
+              event.preventDefault();
+              onPress();
+            }
+          });
+
+          button.addEventListener("keyup", event => {
+            if (event.key === " " || event.key === "Enter") {
+              event.preventDefault();
+              onRelease();
+            }
+          });
+        };
+
+        document.querySelectorAll(".ah-dpad").forEach(dpad => {
+          const clearDirection = () => {
+            delete dpad.dataset.dir;
+          };
+
+          dpad.querySelectorAll(".ah-dpad-hit").forEach(button => {
+            const setDirection = () => {
+              dpad.dataset.dir = button.dataset.direction || "";
+            };
+
+            bindPressable(button, {
+              onPress: setDirection,
+              onRelease: clearDirection,
+            });
+          });
+        });
+
+        document.querySelectorAll(".ah-abxy-button").forEach(button => {
+          const setPressed = () => {
+            button.dataset.pressed = "true";
+          };
+          const clearPressed = () => {
+            delete button.dataset.pressed;
+          };
+
+          bindPressable(button, {
+            onPress: setPressed,
+            onRelease: clearPressed,
+          });
+        });
+
+        document.querySelectorAll(".ah-start-select").forEach(button => {
+          const setPressed = () => {
+            button.dataset.pressed = "true";
+          };
+          const clearPressed = () => {
+            delete button.dataset.pressed;
+          };
+
+          bindPressable(button, {
+            onPress: setPressed,
+            onRelease: clearPressed,
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
