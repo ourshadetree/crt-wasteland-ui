@@ -428,11 +428,24 @@ body {
 
 .ah-screen-label {
   margin-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   font-size: 0.65rem;
-  text-align: center;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ah-text-soft);
+}
+
+.ah-screen-label .ah-logo-text {
+  font-size: 0.65rem;
+}
+
+.ah-logo-mark--mini {
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
 }
 
 /* --------- Physical controls area --------- */
@@ -732,11 +745,11 @@ body {
 
 .ah-secondary-screen {
   margin: 1.5rem auto 0;
-  width: min(90%, 360px);
+  width: min(75%, 220px);
   border-radius: var(--ah-radius-screen);
   border: 2px solid var(--ah-screen-border);
   background-color: var(--ah-screen);
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.5rem 0.75rem;
   text-align: center;
   color: var(--ah-text);
   box-shadow:
@@ -744,6 +757,10 @@ body {
     -4px 4px 0 rgba(0, 0, 0, 0.25),
     0 0 0 10px var(--ah-screen-frame);
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
 }
 
 .ah-secondary-hud {
@@ -796,6 +813,14 @@ body {
   border: 2px solid #4b3f36;
   border-radius: 6px;
   padding: 0.35rem 0.25rem;
+}
+
+.ah-score-placeholder {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.9rem;
+  color: var(--ah-text-soft);
 }
 
 .ah-hud-cells strong {
